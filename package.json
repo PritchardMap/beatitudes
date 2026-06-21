@@ -20,7 +20,7 @@
     "@payloadcms/richtext-lexical": "^3.85.1",
     "@payloadcms/storage-vercel-blob": "^3.85.1",
     "date-fns": "^4.4.0",
-    "graphql": "^17.0.1",
+    "graphql": "^16.14.2",
     "lucide-react": "^1.21.0",
     "next": "16.2.9",
     "payload": "^3.85.1",
