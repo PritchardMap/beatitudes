@@ -1,26 +1,123 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Navy — extracted from logo cross and lettering */
+  --primary: oklch(0.30 0.065 258);
+  --primary-light: oklch(0.40 0.07 258);
+  --primary-dark: oklch(0.22 0.05 258);
+
+  /* Antique gold — extracted from logo rays and hands */
+  --accent: oklch(0.70 0.13 82);
+  --accent-light: oklch(0.82 0.09 82);
+  --accent-dark: oklch(0.58 0.14 82);
+
+  /* Warm surfaces — tinted toward gold */
+  --warm: oklch(0.975 0.007 82);
+  --warm-dark: oklch(0.94 0.012 82);
+
+  /* Text — tinted toward navy */
+  --text: oklch(0.22 0.015 258);
+  --text-light: oklch(0.50 0.02 258);
+
+  /* Borders — tinted warm */
+  --border: oklch(0.91 0.008 82);
+
+  --white: oklch(0.995 0.002 82);
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 6rem;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-primary-dark: var(--primary-dark);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-accent-dark: var(--accent-dark);
+  --color-warm: var(--warm);
+  --color-warm-dark: var(--warm-dark);
+  --color-text-main: var(--text);
+  --color-text-light: var(--text-light);
+  --color-border: var(--border);
+  --font-display: var(--font-alegreya);
+  --font-sans: var(--font-cabin);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--white);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+}
+
+.newsletter-content img {
+  max-width: 100%;
+  height: auto;
+}
+
+.newsletter-content a {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.newsletter-content table {
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+.rich-text h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 1.5rem + 1vw, 2.25rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+.rich-text h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.3rem + 0.5vw, 1.75rem);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+.rich-text h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+.rich-text p {
+  margin-bottom: 1rem;
+  line-height: 1.75;
+  max-width: 70ch;
+}
+.rich-text ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+.rich-text ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+.rich-text li {
+  margin-bottom: 0.25rem;
+}
+.rich-text blockquote {
+  background-color: var(--warm);
+  padding: 1rem 1.25rem;
+  font-style: italic;
+  margin: 1.5rem 0;
+  color: var(--text-light);
+  border-radius: 0.25rem;
 }
